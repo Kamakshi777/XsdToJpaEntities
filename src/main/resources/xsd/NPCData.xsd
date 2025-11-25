@@ -1,0 +1,107 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en">XML Schema for Bulk Sync Output</xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:simpleType name="ActionType">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="Port|NumReturn"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="CommentsType">
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value='250'/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+   <xsd:simpleType name="LSAIDType">
+    <xsd:restriction base="xsd:string">
+      <xsd:length value='2' fixed='true'/>
+      <xsd:pattern value="[A-Za-z0-9]*"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="NPDateFormatType">
+    <xsd:restriction base="xsd:string">
+      <xsd:length value='14' fixed='true'/>
+      <xsd:pattern value="[0-9]*"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+   <xsd:simpleType name="OrigAssigneeFlagType">
+    <xsd:restriction base="xsd:string">
+      <xsd:pattern value="Y|N"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="PartIDType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value='1'/>
+      <xsd:maxLength value='8'/>
+      <xsd:pattern value="[A-Za-z0-9]*"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="RouteType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1"/>
+      <xsd:maxLength value="10"/>
+      <xsd:pattern value="[A-Za-z0-9]*"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="TelephoneNumberType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value='1'/>
+      <xsd:maxLength value='15'/>
+      <xsd:pattern value="[0-9]*"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="TranIDType">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value='21'/>
+      <xsd:maxLength value='28'/>
+      <xsd:pattern value="[A-Za-z0-9]*"/>
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="ActivatedNumberType">
+    <xsd:sequence>
+      <xsd:element name="Action" type="ActionType" minOccurs="1"/>
+      <xsd:element name="TransactionID" type="TranIDType" minOccurs="1"/>
+      <xsd:element name="Number" type="TelephoneNumberType" minOccurs="1"/>
+      <xsd:element name="DonorLSAID" type="LSAIDType" minOccurs="0" />
+      <xsd:element name="Donor" type="PartIDType" minOccurs="0"/>
+      <xsd:element name="RecipientLSAID" type="LSAIDType" minOccurs="0" />
+      <xsd:element name="Recipient" type="PartIDType" minOccurs="1"/>
+      <xsd:element name="OriginalAssignee" type="PartIDType" minOccurs="0"/>
+      <xsd:element name="OrigAssigneeFlag"  type="OrigAssigneeFlagType"  minOccurs="1"/>
+      <xsd:element name="Route" type="RouteType" minOccurs="1"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="ActivatedNumbersType">
+    <xsd:sequence>
+      <xsd:element name="ActivatedNumber" type="ActivatedNumberType" minOccurs="1" maxOccurs="unbounded"/>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:element name="NPCData">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="LSAID" type="LSAIDType" minOccurs="1" />
+        <xsd:element name="MessageName" type="xsd:string"  default="Porting Data"/>
+        <xsd:element name="IDNumber" type="TranIDType" minOccurs="1"/>
+        <xsd:element name="NumberOfMessages" type="xsd:integer" minOccurs="1"/>
+        <xsd:element name="Comments1" type="CommentsType" minOccurs="0"/>
+        <xsd:element name="Comments2" type="CommentsType" minOccurs="0"/>
+        <!-- set minOccurs = 0, in case there are no numbers to be supplies for a given duration!-->
+        <xsd:element name="ActivatedNumbers" type ="ActivatedNumbersType"  minOccurs="0" />
+      </xsd:sequence>
+    </xsd:complexType>
+</xsd:element>
+
+</xsd:schema>
+
